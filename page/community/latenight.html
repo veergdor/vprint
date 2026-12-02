@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/bootstrap-like.css">
+    <style>
+        body {
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>再改一行就睡</h2>
+    <p class="simple-text">这句假话我大概说过三百次。夜里两点,本来只想把首页卡片的圆角改小一点,改完看着不顺眼,又把间距调了调,调完发现两张卡片宽度不一样,于是去翻 flex,翻完发现是那个 <code>max-width: 33.333%</code> 在作怪……抬头四点二十</p>
+    <pre>
+.mp-banner-item{
+    flex:1;
+    min-width: 0;
+    max-width: 33.333%;
+    height: 180px;
+}
+    </pre>
+    <p class="simple-text">写博客也是这么写出来的。本来只想给技术页补一段代码,补着补着想把话说清楚,一说清楚就顺手把整页重排了。第二版被我自己嫌太精致打回来重写,来来回回三遍,天就亮了</p>
+    <hr class="mt-1">
+    <h2>为什么会这样</h2>
+    <p class="simple-text">白天不敢改的东西晚上敢。白天有一堆事在等着,你只会挑最小的那个洞补上;夜里没有明天,所有"其实这里可以更好"的念头都不用自己批准就能开工</p>
+    <p class="simple-text">另一个原因是夜里改错了也不心疼。反正明天还要上班上课,这个项目的截止时间在两周以外,今晚把布局拆了也不是什么大事——虽然第二天早上看见满屏的乱码时,心情是很大的事</p>
+    <hr class="mt-1">
+    <h2>真正的问题</h2>
+    <p class="simple-text">不是熬夜,是熬夜时做的决定质量很差。凌晨三点判断不出这个改动是"顺手优化"还是"把水搅浑",因为那时候支撑判断的不是经验,是想再赢一次的不服气</p>
+    <p class="simple-text">我后来给自己定了个土办法:夜里改东西之前先把它 commit 一次。改完如果两分钟之内看不出好在哪,就 revert。这招比我所有的时间管理都管用,因为回滚比收拾残局快多了</p>
+    <hr class="mt-1">
+    <h2>第二天早上</h2>
+    <p class="simple-text">最妙的是,凌晨四点怎么都想不通的那个 bug,早上八点洗漱完坐下,三十秒就解决了。中间那四个小时我什么都没做,只是把脑子重启了一次</p>
+    <p class="simple-text">所以现在我要是卡住了,不太会硬熬。我会把电脑盖上,心里记一句"这事明早八点归我管"。大部分时候它确实明早就自己交代了</p>
+</body>
+
+</html>

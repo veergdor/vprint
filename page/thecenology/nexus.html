@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/bootstrap-like.css">
+    <style>
+        body {
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Nexus-校园二手交易平台</h2>
+    <p class="simple-text">我的毕业设计,河北软件职业技术学院,题目是《校园物品二手交易系统》。基于 SpringBoot 与 MyBatis 的轻量化校园二手交易平台</p>
+    <hr class="mt-1">
+    <h2>摘要</h2>
+    <p class="simple-text">随着校园信息化建设的推进,学生闲置物品处理需求日益增加。针对校园闲置物品交易中信息交互不便、反馈滞后的问题,开发了一款基于 SpringBoot 与 MyBatis 架构的轻量化校园二手交易平台,旨在通过结构化的信息管理与即时通信机制,解决传统"校园墙"模式下信息难检索、沟通不及时的痛点。</p>
+    <p class="simple-text">系统核心包括:结构化商品管理,支持发布、编辑及状态流转,特别设计了"下架"逻辑,商品在主页动态隐藏的同时用户仍可在个人中心回溯与二次编辑;轻量化即时通信,基于 HTTP 轮询的"买前聊一聊",支持多对多的纯文本交互;高效检索,用 MySQL 模糊匹配对标题及详情做全局搜索。</p>
+    <p class="simple-text">通过剥离冗余的支付环节,极大地提升了系统的响应速度与操作便捷性。</p>
+    <hr class="mt-1">
+    <h2>研究背景</h2>
+    <p class="simple-text">大学生物品更新换代频率高,产生大量闲置教材、生活用品及电子产品。目前大多数学生仍依托"校园墙"、表白墙、QQ群微信群发布信息,这种模式门槛低,但本质上是非结构化的信息流,存在四个弊端:</p>
+    <p class="simple-text">信息覆盖极快:流式信息导致商品迅速被后续动态淹没,检索特定物品如同"大海捞针"。</p>
+    <p class="simple-text">交易状态滞后:缺乏统一的逻辑管理,已售罄物品无法及时下架,买家无效沟通成本高。</p>
+    <p class="simple-text">沟通渠道割裂:看到信息后要切换社交软件加好友询问,缺乏多对多的消息聚合中心。</p>
+    <p class="simple-text">管理维度缺失:缺乏分类搜索与统一管理。</p>
+    <p class="simple-text">所以做了一个"用户即商家"的去中心化平台,靠结构化存储、逻辑下架机制及半实时轮询通信来解决信息不对称。</p>
+    <hr class="mt-1">
+    <h2>开发技术</h2>
+    <p class="simple-text">Java 做后端逻辑;SpringBoot 用 Starter 机制省去依赖配置,内嵌 Tomcat 可以脱离外部环境独立部署;MyBatis 负责业务逻辑与数据层解耦;Bootstrap 的栅格做自适应,配合自定义的毛玻璃滤镜;MySQL 存用户、商品和聊天记录,靠事务机制保证商品状态修改时的数据准确。</p>
+    <p class="simple-text">环境:Windows 11、IntelliJ IDEA 2024、VS Code、Maven 4.0、JDK 22、MySQL 8.0。</p>
+    <hr class="mt-1">
+    <h2>系统分析</h2>
+    <p class="simple-text">可行性从技术、经济、运行三个维度论证。技术上"约定大于配置"的 SpringBoot 加上 JDK 22 与 MySQL 8.0 足以支撑检索和聊天这些核心功能;经济上技术栈全部开源免费,一台笔记本就能开发运行;运行上界面极简,流程参考主流电商平台,用户不需要培训就能上手。</p>
+    <p class="simple-text">性能上关心四点:健壮性与稳定性、数据安全与可靠性、响应效率与用户体验、可维护性与可扩展性。</p>
+    <p class="simple-text">开发没有走传统的瀑布模型,而是结合敏捷思想,采取"需求分析-编码实现-即时反馈"的迭代式流程。</p>
+    <p class="simple-text">登录是安全控制的核心:账号存在且密码对得上才把用户写进 Session。没登录访问受限页面会被拦截器拦下来。</p>
+    <pre>
+if (session.getAttribute("account")!=null){
+    return true;
+}
+if (url.startsWith("/api/logandreg")){
+    return true;
+} else if (url.startsWith("/api/")){
+    response.setStatus(401);
+    return false;
+}else {
+    response.sendRedirect(request.getContextPath()+"/login.html");
+    return false;
+}
+    </pre>
+    <p class="simple-text">页面请求重定向到登录页,接口请求直接给 401——因为接口是给 fetch 调的,重定向过去前端拿到一整个 HTML,JSON.parse 就报错了</p>
+    <hr class="mt-1">
+    <h2>数据库</h2>
+    <p class="simple-text">先用 E-R 模型抽象出五个实体:商品、用户、会话、消息、留言,再落成八张表</p>
+    <pre>
+user   uid / nickname / username / password / phone / rank / icon / department / grade / uarticle
+goods  gid / owner_id / original_price / current_price / title / article / img1~img4 / status / update / type
+message mid / uid / sid / article / update
+session sid / usera / userb
+u_liketype  uid / type1...type9
+type   type / title / article
+recommend_message  sid / message
+comment cid / uid / gid / article / update
+    </pre>
+    <p class="simple-text">update 是 MySQL 的保留字,写 SQL 的时候必须加反引号。商品状态用 status 表达,1 是上架、3 是下架,个人中心的查询写成 <code>status in (1,3)</code>,这样下架的东西别人看不见、自己还能翻出来改——这就是摘要里说的"逻辑下架"</p>
+    <hr class="mt-1">
+    <h2>管理员</h2>
+    <p class="simple-text">没有做独立的管理员后台,而是权限逻辑复用。用户模型里定义了角色,身份是管理员时同时拥有普通用户权限和商品拥有者权限。他可以像普通用户一样改自己资料、发自己商品、聊天、留言,区别是还能点进别人的主页修改别人的资料和商品状态</p>
+    <hr class="mt-1">
+    <h2>轮播图推荐</h2>
+    <p class="simple-text">为了打破静态展示的局限,做了一套基于用户行动轨迹的推荐:用户每浏览一个商品,喜好表里对应类型那一列加一,轮播图就推权重前三的类型</p>
+    <pre>
+@Update("UPDATE u_liketype SET ${type} = ${type} + 1 WHERE uid = #{uid}")
+public void addULikeTypeCount(@Param("type") String type,@Param("uid") Integer uid);
+    </pre>
+    <pre>
+List&lt;String&gt; sortedList = typeMap.entrySet().stream()
+        .sorted(Map.Entry.&lt;String, Integer&gt;comparingByValue().reversed())
+        .limit(3)
+        .map(Map.Entry::getKey).collect(Collectors.toList());
+    </pre>
+    <p class="simple-text">论文里那组实测:某用户 type4=234、type9=75、type1=14,于是选出二次元、其他、数码,轮播图就去取这三个类型下最新商品的封面。缺点是只有"类型"这一个维度,一个人连着刷十条同人模型,轮播就全是二次元</p>
+    <hr class="mt-1">
+    <h2>即时通讯</h2>
+    <p class="simple-text">考虑到轻量化需求,没有采用 WebSocket,而是通过前端设置的定时触发器实现异步数据同步。细节写在<a href="./poll.html">轮询那一页</a></p>
+    <hr class="mt-1">
+    <h2>商品发布与首页</h2>
+    <p class="simple-text">发布表单对标题、价格、分类做了非空约束。上传图片时后端用文件流把图存进服务器资源目录,数据库里只存相对路径。首页瀑布流按商品 ID 倒序,并且用游标分页而不是 OFFSET:</p>
+    <pre>
+"select g.*,u.nickname,u.icon " +
+"from goods g " +
+"left join user u on g.owner_id=u.uid " +
+"where g.status= 1 " +
+"&lt;if test='lastId != null'&gt; AND gid &amp;lt; #{lastId} &lt;/if&gt; " +
+"order by gid desc " +
+"limit #{size} "
+    </pre>
+    <p class="simple-text">翻页时用上一页最后一条的 gid 往下找,这样翻的过程中有人新发商品也不会出现重复或者漏项。搜索是模糊匹配:</p>
+    <pre>
+"where g.status= 1 and g.title like concat('%',#{text},'%') "
+    </pre>
+    <hr class="mt-1">
+    <h2>详情页与个人主页</h2>
+    <p class="simple-text">详情页集成了信息展示、公开留言与私聊入口,留言区在下面,"买前聊一聊"点开就是和卖家开会话。个人主页把用户实体和商品实体关联起来,充当个人虚拟店铺,拥有者和管理员能从这里进资料修改。</p>
+    <hr class="mt-1">
+    <h2>注册验证码</h2>
+    <p class="simple-text">注册和登录页上的验证码是一道定积分,后端算好答案存 Session、只把题目发给前端,用 KaTeX 渲染。这部分后来被单独拆出去了,写在<a href="./definiteIntegral.html">这一页</a></p>
+    <hr class="mt-1">
+    <h2>系统测试</h2>
+    <p class="simple-text">黑盒测试用在功能验收阶段,模拟发布商品、发送私聊消息这些操作,验证输出是否符合预期;白盒测试用在代码调试阶段,针对轮询逻辑、MyBatis 的 SQL 执行语句以及 Session 状态管理做逻辑覆盖。两种方法交叉验证。</p>
+    <p class="simple-text">测试过程里解决掉的具体问题有"图片存储路径不匹配"、高对比度主题下的前端渲染异常等。</p>
+    <hr class="mt-1">
+    <h2>现在回头看</h2>
+    <p class="simple-text">论文里写"考虑了对用户隐私数据的加密处理",但代码里密码是明文存的,登录时直接 equals 比对,没有哈希。另外聊天接口不校验会话归属,登录后改 sid 就能读别人的对话;轮询状态放在 static Map 里,只能单机跑。</p>
+    <p class="simple-text">这些地方比"运行平稳"那句话对我更有用,也基本是我后来做 vprint 和这个站点时想补的东西。</p>
+    <script src="./lib/vue v3.5.43/vue v3.5.43.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>

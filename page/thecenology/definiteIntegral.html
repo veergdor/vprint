@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/bootstrap-like.css">
+    <style>
+        body {
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Java-生成一个简单的定积分验证码</h2>
+    <p class="simple-text">验证码不生成图片、也不比对字符,而是出一道定积分让人算结果。答案只存在服务端的 Session 里,前端拿到的只有题目</p>
+    <hr class="mt-1">
+    <h2>出题</h2>
+    <p class="simple-text">被积函数是 a·x^m + b·x^n 这种两项式,随机生成指数和上限,再想办法让结果是整数</p>
+    <pre>
+public static DefiniteIntegralCaptcha Calculus(){
+    Random random=new Random();
+    int upperLimit=random.nextInt(2)+1;
+    int firstXExponent=random.nextInt(2)+1;
+    int secondXExponent=random.nextInt(2)+1;
+    int firstCoefficient=random.nextInt(1)+2;
+    int secondCoefficient=random.nextInt(1)+2;
+    int sum=0;
+    if ((firstXExponent+1)%firstCoefficient!=0){
+        firstCoefficient++;
+    }
+    if ((secondXExponent+1)%secondCoefficient!=0){
+        secondCoefficient++;
+    }
+    sum=sum(upperLimit,firstCoefficient,firstXExponent,secondCoefficient,secondXExponent);
+    return new DefiniteIntegralCaptcha(firstCoefficient,firstXExponent,secondCoefficient,secondXExponent,upperLimit,sum);
+}
+    </pre>
+    <p class="simple-text">关键在这两行 if。∫₀ᵘ a·x^m dx = a·u^(m+1)/(m+1),要让它是整数就得让 (m+1) 整除 a。这里没有去约分,而是把 a 推着去等于 m+1:先随机 m,然后 if((m+1)%a!=0) a++。因为 m 只取 1 或 2,m+1 只有 2 或 3,加一次必定能整除</p>
+    <hr class="mt-1">
+    <h2>算答案</h2>
+    <p class="simple-text">系数被推成 m+1 之后,那一项的积分就是 u^(m+1),整个答案变成两个幂相加</p>
+    <pre>
+public static int sum(int upperLimit,int firstCoefficient,
+                      int firstXExponent,int secondCoefficient,int secondXExponent){
+    int tempFirst=0;
+    int tempSecond=0;
+    tempFirst=exponent(upperLimit,firstXExponent+1);
+    tempSecond=exponent(upperLimit,secondXExponent+1);
+    return tempSecond+tempFirst;
+}
+
+public static int exponent(int num,int exponent){
+    int tempSum=num;;
+    if (exponent&lt;=1){
+        return num;
+    }
+    for (int i = 2; i &lt;= exponent; i++) {
+        tempSum*=num;
+    }
+    return tempSum;
+}
+    </pre>
+    <p class="simple-text">全程 int,没有浮点比较,也就不需要 epsilon 容差——这是这个设计最划算的地方。顺带一提 exponent 里那个 <code>if (exponent&lt;=1) return num;</code> 是错的,0 次幂应该返回 1;只是调用它时传进来的永远是 m+1,最小为 2,这条分支走不到,所以一直没出事</p>
+    <hr class="mt-1">
+    <h2>几个问题</h2>
+    <p class="simple-text"><code>random.nextInt(1)</code> 永远返回 0,加 2 之后系数只能是 2。也就是说题目里根本没有"随机系数"这回事,所有题都是 2x^m + 2x^n 的形状</p>
+    <p class="simple-text">上限只有 1 和 2、指数只有 1 和 2,整个题库是 8 道题、4 个不同答案。跑二十万次,答案等于 2 的占 50.02%,闭着眼睛答 2 都能过一半</p>
+    <p class="simple-text">两个指数相等时会生成 2x^2+2x^2 这种没合并同类项的式子,看着怪</p>
+    <p class="simple-text">只要把上限或指数调大一点,这套"让系数等于 m+1"的取巧做法立刻失效,答案就不再是整数了</p>
+    <hr class="mt-1">
+    <h2>搬进 Nexus 之后</h2>
+    <p class="simple-text">作为注册登录的验证码用。后端把答案写进 Session,同时把返回对象的 sum 清成 0,这样答案不会被发给浏览器</p>
+    <pre>
+@RequestMapping("/get_integral_code")
+public DefiniteIntegralCode definiteIntegralCode(HttpSession session){
+    DefiniteIntegralCode d= VerCodeTool.definiteIntegralCodeGenerator();
+    session.setAttribute("ver_code",d.getSum());
+    d.setSum(0);
+    return d;
+}
+    </pre>
+    <p class="simple-text">Nexus 里上限改成了 random.nextInt(2)+2,也就是 2 或 3,答案空间变成六个:8、12、16、18、36、54</p>
+    <pre>
+if (session.getAttribute("ver_code")==null){
+    return new Message("请计算验证码",false);
+}
+if (!verCode.equals(session.getAttribute("ver_code"))){
+    return new Message("验证码错误",false);
+}
+    </pre>
+    <hr class="mt-1">
+    <h2>前端渲染</h2>
+    <p class="simple-text">用 KaTeX 把公式画出来,不依赖后端图片;旁边还有个按钮在"太简单"和"太难了"之间切,一键换到 100 以内的加法验证码</p>
+    <pre>
+const formatTerm = (coeff, exponent) =&gt; {
+    const coeffStr = coeff === 1 ? "" : coeff;
+    if (exponent === 1) return `${coeffStr}x`;
+    return `${coeffStr}x&lt;sup&gt;${exponent}&lt;/sup&gt;`;
+};
+
+const data = await response.json();
+const formula = `\\int_0^${data.upperLimit} (${formatTerm(...)} + ${formatTerm(...)}) \\, dx = ?`;
+katex.render(formula, document.getElementById('vercodedisplay'), {
+    throwOnError: false
+});
+    </pre>
+    <hr class="mt-1">
+    <h2>那这算验证码吗</h2>
+    <p class="simple-text">算不上一道防线。答案空间六个,瞎猜的通过率是六分之一,刷二十次就能中一个;真要说防,它防的是最懒的脚本</p>
+    <p class="simple-text">它的好处是别的:服务端不用画图、不用装字体、不用存图片 session,前端不用传图,移动端也看得清。人机成本不对称这一点它确实做到了——人扫一眼就知道答案,脚本得先做公式识别再做符号积分</p>
+    <p class="simple-text">要真拿它挡东西,至少还得加:失败次数限制、一次一用(校验完立刻从 Session 删掉,现在同一个答案能连着提交好多次)、题域调大、以及一条"算错就退化成图片验证码"的路</p>
+    <script src="./lib/vue v3.5.43/vue v3.5.43.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>

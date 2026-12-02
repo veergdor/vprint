@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>thecenology-page</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/bootstrap-like.css">
+</head>
+<body id="app-thecenology">
+    <div class="ct-item mt-1 mb-1">
+        <hr>
+            <a href="./page/thecenology/nexus.html" class="d-flex">
+                <div class="ct-item-line"></div>
+                <div class="ml-1">
+                    <h1>{{t.t1h}}</h1>
+                    <p class="simple-text">{{t.t1p}}</p>
+                </div>
+            </a>
+        <hr>
+    </div>
+    <div class="ct-item mt-1 mb-1">
+        <hr>
+            <a href="./page/thecenology/ezclock.html" class="d-flex">
+                <div class="ct-item-line"></div>
+                <div class="ml-1">
+                    <h1>{{t.t2h}}</h1>
+                    <p class="simple-text">{{t.t2p}}</p>
+                </div>
+            </a>
+        <hr>
+    </div>
+    <div class="ct-item mt-1 mb-1">
+        <hr>
+            <a href="./page/thecenology/definiteIntegral.html" class="d-flex">
+                <div class="ct-item-line"></div>
+                <div class="ml-1">
+                    <h1>{{t.t3h}}</h1>
+                    <p class="simple-text">{{t.t3p}}</p>
+                </div>
+            </a>
+        <hr>
+    </div>
+    <div class="ct-item mt-1 mb-1">
+        <hr>
+            <a href="./page/thecenology/poll.html" class="d-flex">
+                <div class="ct-item-line"></div>
+                <div class="ml-1">
+                    <h1>{{t.t4h}}</h1>
+                    <p class="simple-text">{{t.t4p}}</p>
+                </div>
+            </a>
+        <hr>
+    </div>
+
+    <div class="ct-item mt-1 mb-1">
+        <hr>
+            <a href="./page/thecenology/vprint.html" class="d-flex">
+                <div class="ct-item-line"></div>
+                <div class="ml-1">
+                    <h1>{{t.t5h}}</h1>
+                    <p class="simple-text">{{t.t5p}}</p>
+                </div>
+            </a>
+        <hr>
+    </div>
+
+    <div class="ct-item mt-1 mb-1">
+        <hr>
+            <a href="./page/thecenology/vterminal.html" class="d-flex">
+                <div class="ct-item-line"></div>
+                <div class="ml-1">
+                    <h1>{{t.t6h}}</h1>
+                    <p class="simple-text">{{t.t6p}}</p>
+                </div>
+            </a>
+        <hr>
+    </div>
+
+    <script src="./lib/vue v3.5.43/vue v3.5.43.js"></script>
+    <script src="./js/mainLang.js"></script>
+    <script>
+         const params=new URLSearchParams(window.location.search);
+    const langs=params.get('lang');
+    Vue.createApp({
+    computed: {
+        t() {
+            return techPage[langs];
+        }
+     
+    }
+}).mount('#app-thecenology');
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/bootstrap-like.css">
+    <style>
+        body {
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>我写的第一段能跑的程序</h2>
+    <p class="simple-text">是 Java,一个从键盘读两个整数然后加起来打印出来的小程序。当时完全不理解什么叫类、什么叫静态方法,<code>public static void main(String[] args)</code> 那行是我照着书上一个字符一个字符敲下来的,跟念咒一样</p>
+    <pre>
+import java.util.Scanner;
+
+public class First {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        System.out.println(a + b);
+    }
+}
+    </pre>
+    <p class="simple-text">运行之后我输了 3 和 4,它吐出来一个 7。就这么点事,我在屏幕前坐了很久,那种"我说的话它听懂了"的感觉,后来写多少东西都没再给过我</p>
+    <hr class="mt-1">
+    <h2>然后是九九乘法表</h2>
+    <p class="simple-text">老师让写双重循环,全班都在抄。<code>j &lt;= i</code> 那个条件我改了七八遍才搞清楚为什么要限上界,不然会打出一个平行四边形而不是三角形</p>
+    <pre>
+for (int i = 1; i &lt;= 9; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+        System.out.print(j + "x" + i + "=" + (i * j) + "\t");
+    }
+    System.out.println();
+}
+    </pre>
+    <p class="simple-text">想通的那天有种错觉,觉得自己会编程了。后面还有更长的路等着我犯错</p>
+    <hr class="mt-1">
+    <h2>第一次把控制台刷爆</h2>
+    <p class="simple-text">学 while 循环的时候写了个死循环,忘了 break。控制台哗哗往下滚,滚了三十多万行,鼠标都点不动。我不敢关机,最后是按 Ctrl+C 停的,那一刻心跳是真的快</p>
+    <p class="simple-text">从那以后我对"程序会一直跑下去"这件事有了生理性的敬畏。写递归之前先想出口,写循环之前先想清楚什么时候能出来</p>
+    <hr class="mt-1">
+    <h2>现在回头看</h2>
+    <p class="simple-text">那时候以为编程是在背语法,记 <code>System.out.println</code> 里那个 l 是大写还是小写。后来才明白语法是最不值钱的部分,难的是把一个模糊的需求拆成一串明确的步骤——写程序本质上是把话说清楚,说不清楚的地方,编译器会替你把难堪摊开</p>
+    <p class="simple-text">那个求和的程序我到现在还能默写出来。它丑,没有任何工程价值,但每次我把自己写的东西改得越来越复杂、改到看不懂的时候,就想起那个只有七行的文件——那时候我什么都不懂,可我知道每一行在干什么</p>
+    <hr class="mt-1">
+    <h2>给刚学的人的一句</h2>
+    <p class="simple-text">别背代码。先写一个能骗过作业的程序,跑起来,然后再回头问自己每一行为什么必须这么写。顺序反了就会一直觉得编程是天书</p>
+</body>
+
+</html>

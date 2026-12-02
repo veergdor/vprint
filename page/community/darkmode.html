@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/bootstrap-like.css">
+    <style>
+        body {
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>为什么这个站是黑底白字</h2>
+    <p class="simple-text">没有什么高级的理由,就是我在宿舍关灯之后打开手机看自己写的东西,白底刺得眼睛疼。试了几种颜色,最后停在 <code>rgb(30, 30, 30)</code></p>
+    <pre>
+*{
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+body{
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: rgb(30, 30, 30);
+}
+    </pre>
+    <hr class="mt-1">
+    <h2>没用纯黑</h2>
+    <p class="simple-text">纯黑配纯白的对比度太高,看久了字会在眼里晃。30 这个数值也没什么讲究,就是从 0 往上试,到 30 左右觉得字"落"住了,再往上就开始发灰,像蒙了层塑料</p>
+    <p class="simple-text">卡片用的是半透明白 <code>rgba(255, 255, 255, 0.272)</code>,盖在深灰上就成了一种很淡的灰蓝,这也是它不需要边框还有层次的原因</p>
+    <hr class="mt-1">
+    <h2>那个 * 通配符是很懒的写法</h2>
+    <p class="simple-text">我直接把所有元素的文字颜色写死了。好处是不管什么标签,一进来就是白的,不会漏;坏处是以后想加个蓝色链接、加个白色的输入框,都得单独去盖一遍,而且盖的时候还得想清楚谁在后面</p>
+    <p class="simple-text">等我真的需要多主题的时候,这行代码会被拆掉,换成 CSS 变量。现在不管,先这样</p>
+    <hr class="mt-1">
+    <h2>height 写了两次</h2>
+    <p class="simple-text">先 100vh 再 100dvh,是移动端的破事。手机浏览器的地址栏会伸缩,vh 算的是"地址栏收起来之后"的高度,页面就会多出一小截被顶到屏幕外;dvh 是当前实际可见的高度,支持它的浏览器会用后面这行盖掉前面那行,不支持的自动退回 vh</p>
+    <hr class="mt-1">
+    <h2>深色不是给眼睛减负,是给注意力减负</h2>
+    <p class="simple-text">写着写着发现的:深色背景上,能引人分心的东西变少了。首页那几张卡片,我原本加了很重的描边,后来全部去掉,只留一层半透明的白,反而更像"一摞东西"而不是"一排框"</p>
+    <p class="simple-text">这个站我打算一直用深色。哪天要是做了浅色切换,那一定是因为要给别人看,不是为了自己看</p>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/bootstrap-like.css">
+    <style>
+        body {
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>命名这件小事</h2>
+    <p class="simple-text">最早我写的东西里全是 a、b、temp1、sum2。因为敲起来快。后来发现敲得快的代价是看得慢</p>
+    <pre>
+int a = sc.nextInt();
+int b = sc.nextInt();
+int c = a + b;
+int t = c * 2;
+    </pre>
+    <p class="simple-text">这段代码我三天以后完全不知道 t 是什么。它可能就是"总价",但那个意思只存在我当时的脑子里,没写下来就没了</p>
+    <hr class="mt-1">
+    <h2>后来我给我自己定的规矩</h2>
+    <p class="simple-text">动词开头表示动作,名词表示东西;布尔值一律用 is 或者 has 开头;拿到手的如果是集合,名字里带复数;单位能不省就不省,时间是 ms 还是 s 必须写在名字里</p>
+    <pre>
+// 改之前
+boolean flag;
+void check();
+
+// 改之后
+boolean isNeedUpdateA;
+void quickSetUserStatusTrue();
+    </pre>
+    <hr class="mt-1">
+    <h2>但也做过过头的命名</h2>
+    <p class="simple-text">Nexus 里有一批方法长这样:</p>
+    <pre>
+selectWaterFailPro
+selectWaterFailProMax
+selectWaterFailProMaxUltra
+addULikeTypeCount
+getNewMessage
+initBanner
+    </pre>
+    <p class="simple-text"><code>selectWaterFailPro</code> 第一眼看过去像"查询失败",其实是"查询瀑布流首页"——water fall 我手滑写成了 water fail。这种将错就错的名字在旧项目里一堆,一直懒得改,因为改一个方法名要连着改七八个调用点</p>
+    <p class="simple-text"><code>selectWaterFailProMaxUltra</code> 是加需求加出来的:原本只有 Pro,加了个上限叫 Max,再加一个带搜索关键字的实在想不出词,就叫 Ultra。名字是会腐坏的,一开始取得再好,后面只会往上叠形容词</p>
+    <hr class="mt-1">
+    <h2>最坑的一次</h2>
+    <p class="simple-text"><code>getNewMessage</code> 这个名字没告诉任何人一件事:它读完了会把消息删掉。另一个人(其实就是两个星期后的我)以为它是个纯读的接口,在别的地方又调了一次,消息就凭空消失了</p>
+    <p class="simple-text">这件事之后我加了半条规矩:一个方法如果既读又改状态,名字里要能看出来,或者干脆拆成两个。没做到的时候就在注释里写一句,虽然注释也从来不写</p>
+    <hr class="mt-1">
+    <h2>结论</h2>
+    <p class="simple-text">命名不是审美问题,是省钱问题。它是我唯一一种写的时候顺手、以后天天用的注释。名字取得烂,后面就得靠读完整段实现来补,而那段实现往往比名字长二十倍</p>
+</body>
+
+</html>

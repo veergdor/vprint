@@ -10,97 +10,79 @@
 
 </head>
 
-<body id="app-main">
+<body id="app-main body-main">
 
-    <div class="ml-4 silder">
-        <div class="slider-track" id="sliderTrack">
-            <div class="slider-item">
-                <img src="./img/VRGR-LOGO-NEW219.png" alt="" class="mp-banner-main-img">
-                <h2 class="mp-banner-text">{{t.m1}}</h2>
+    <div class="d-flex flex-warp">
+        <a href="#" class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/pages/main/java.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <h2 class="mt-1">Java</h2>
+                <p class="mp-banner-item-article"></p>
             </div>
-            <div class="slider-item">
-                <img src="./img/pages/main/math219.png" alt="" class="mp-banner-main-img">
-                <h2 class="mp-banner-text">{{t.m2}}</h2>
+        </a>
+        <a href="#" class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/pages/main/javascript-fill.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <h2 class="mt-1 ml-1">JavaScript</h2>
+                <p class="mp-banner-item-article ml-1"></p>
             </div>
-            <div class="slider-item">
-                <img src="./img/pages/main/nexus219.png" alt="" class="mp-banner-main-img">
-                <h2 class="mp-banner-text">{{t.m3}}</h2>
+        </a>
+        <a href="#" class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/pages/main/aftereffects.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <h2 class="mt-1 ml-1">Adobe AfterEffect</h2>
+                <p class="mp-banner-item-article ml-1"></p>
             </div>
-        </div>
-    </div>
-    <div class="d-flex">
-        <a href="./page/thecenology/nexus.html" class="mp-banner-item mt-1 mr-1">
-            <img src="./img/pages/thecenology/NexusNewLogo.png" alt="">
-            <h2 class="ml-2 mp-i-t-1">{{t.c1}}</h2>
         </a>
-        <a href="./page/thecenology/vterminal.html" class="mp-banner-item mt-1 mr-1 d-flex">
-            <img src="./img/pages/thecenology/VprintTerminalIcon.png" alt="" class="mp-banner-item-fix1">
-            <h2 class="ml-1 mt-2">{{t.c2}}</h2>
+        <a href="#" class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/pages/main/wait.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <h2 class="mt-1 ml-1">title</h2>
+                <p class="mp-banner-item-article ml-1"></p>
+            </div>
         </a>
-        <a href="./page/thecenology/vprint.html" class="mp-banner-item mt-1 mr-1">
-            <img src="./img/VprintLogo.png" alt="" class="mp-banner-item-fix2 ml-1 mt-1">
-            <h2 class="ml-1">{{t.c3}}</h2>
+        <a href="#" class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/pages/main/wait.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <h2 class="mt-1 ml-1">title</h2>
+                <p class="mp-banner-item-article ml-1"></p>
+            </div>
         </a>
-    </div>
-    <div class="d-flex">
-        <a href="./page/thecenology/definiteIntegral.html" class="mp-banner-item mt-1 mr-1">
-            <img src="./img/pages/main/mathplus.png" alt="">
-            <h2 class="ml-2 mp-i-t-1">{{t.c4}}</h2>
-        </a>
-        <a href="./page/thecenology/poll.html" class="mp-banner-item mt-1 mr-1 d-flex">
-            <img src="./img/pages/main/jsANDjava.png" alt="" class="mp-banner-item-fix1">
-            <h2 class="ml-1 mt-2 mp-banner-iteml-text">{{t.c5}}</h2>
-        </a>
-        <a href="./page/thecenology/ezclock.html" class="mp-banner-item mt-1 mr-1 d-flex">
-            <img src="./img/pages/main/clocks.png" alt="" class="mp-banner-item-fix1">
-            <h2 class="ml-1 mt-2 mp-banner-iteml-text">{{t.c6}}</h2>
-        </a>
-    </div>
-
-    <script src="./lib/vue v3.5.43/vue v3.5.43.js"></script>
-    <script src="./js/mainLang.js"></script>
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const langs = params.get('lang');
-        Vue.createApp({
-            computed: {
-                t() {
-                    return mainPage[langs];
-                }
-
-            }
-        }).mount('#app-main');
-
-    </script>
-
-    <script>
-        const track = document.getElementById('sliderTrack');
-        const items = track.querySelectorAll('.slider-item');
-
+        <a href="#" class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/pages/main/wait.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <h2 class="mt-1 ml-1">title</h2>
         
-        const firstClone = items[0].cloneNode(true);
-        track.appendChild(firstClone);
+            </div>
+        </a>
+    </div>
+    <div class="mt-1 mr-1 d-flex">
+        <img src="./img/pages/main/essential.png" alt="" class="mp-banner-text-area-img mt-1">
+        <h2 class="mt-1 ml-a1">精选:</h2>
+    </div>
+    <div class="mp-banner-text-area">
 
-        const total = items.length;   
-        let index = 0;
-        const interval = 3000;       
-        const duration = 1000;
-
-        function goNext() {
-            index++;
-            track.style.transition = `transform ${duration}ms ease`;
-            track.style.transform = `translateX(-${index * 100}%)`;
-            if (index >= total) {
-                setTimeout(() => {
-                    track.style.transition = 'none';
-                    track.style.transform = 'translateX(0)';
-                    index = 0;
-                }, duration);
-            }
-        }
-
-        let timer = setInterval(goNext, interval);
-    </script>
+        <a href="" class="mp-banner-text-item mt-1 mr-1 d-flex">
+            <div class="mp-banner-item-block"></div>
+            <img src="./img/pages/main/wait.png " alt="" class="mp-banner-text-area-item-img mt-a2 ml-a1">
+            <h2 class="mt-2 ml-a1">title</h2>
+        </a>
+        <a href="" class="mp-banner-text-item mt-1 mr-1 d-flex">
+            <div class="mp-banner-item-block"></div>
+            <img src="./img/pages/main/wait.png " alt="" class="mp-banner-text-area-item-img mt-a2 ml-a1">
+            <h2 class="mt-2 ml-a1">title</h2>
+        </a>
+        <a href="" class="mp-banner-text-item mt-1 mr-1 d-flex">
+            <div class="mp-banner-item-block"></div>
+            <img src="./img/pages/main/wait.png " alt="" class="mp-banner-text-area-item-img mt-a2 ml-a1">
+            <h2 class="mt-2 ml-a1">title</h2>
+        </a>
+        <a href="" class="mp-banner-text-item mt-1 mr-1 mb-2 d-flex">
+            <div class="mp-banner-item-block"></div>
+            <img src="./img/pages/main/wait.png " alt="" class="mp-banner-text-area-item-img mt-a2 ml-a1">
+            <h2 class="mt-2 ml-a1">title</h2>
+        </a>
+    </div>
 </body>
 
 </html>

@@ -39,7 +39,6 @@ body{
     display: none;
 }
 @media (max-width:660px) {
-
     .index-page{
         margin: 0;
         grid-template-columns:1fr;
@@ -85,10 +84,7 @@ a{
     transition: transform 1s ease;
 }
 
-.slider-item {
-    flex-shrink: 0;
-    width: 100%;
-}
+
 .pl-mainText-javaicon{
     width: 48px;
     height: 48px;
@@ -163,6 +159,10 @@ a{
         overflow: hidden;
         transition: transform 0.3s ease;
     }
+    .pl-nav-a{
+        font-size: 25px;
+    }
+    
     
 }
 @media (max-width:375px) {

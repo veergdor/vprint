@@ -18,77 +18,17 @@
     </style>
 </head>
 
-<body id="app-about">
-    <h1>{{t.a0}}</h1>
+<body >
+    <h1>关于vprint</h1>
     <hr class="mt-1">
-    <h2>{{t.a1h}}</h2>
-    <p class="simple-text">{{t.a1p}}</p>
+    <h2 class="mt-1">title</h2>
+    <p class="simple-text">artile</p>
     <hr class="mt-1">
-
-    <h2>{{t.a2h}}</h2>
-    <p class="simple-text">
-        {{t.a2p}}</p>
+    <h2 class="mt-1">title</h2>
+    <p class="simple-text">artile</p>
     <hr class="mt-1">
 
-    <h2>{{t.a3h}}</h2>
-    <p class="simple-text">
-        {{t.a3p}}
-    </p>
-    <hr class="mt-1">
 
-    <h2>{{t.a4h}}</h2>
-    <p class="simple-text">
-        {{t.a4p}}
-    </p>
-    <hr class="mt-1">
-
-    <h2>{{t.a5h}}</h2>
-    <p class="simple-text">
-        {{t.a5p}}
-    </p>
-    <hr class="mt-1">
-
-    <h2>{{t.a6h}}</h2>
-    <p class="simple-text">
-        {{t.a6p}}
-    </p>
-    <hr class="mt-1">
-
-    <h2>{{t.a7h}}</h2>
-    <p class="simple-text">
-        {{t.a7p}}
-    </p>
-    <hr class="mt-1">
-
-    <h2>{{t.a8h}}</h2>
-    <p class="simple-text">
-        {{t.a8p}}
-    </p>
-    <hr class="mt-1">
-
-    <h2>{{t.a9h}}</h2>
-    <p class="simple-text">
-        {{t.a9p}}
-    </p>
-    <hr class="mt-1">
-
-    <h2>{{t.a10h}}</h2>
-    <p class="simple-text">{{t.a10p}}</p>
-    <hr class="mt-1">
-    <script src="./lib/vue v3.5.43/vue v3.5.43.js"></script>
-    <script src="./js/mainLang.js"></script>
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const langs = params.get('lang');
-        Vue.createApp({
-            computed: {
-                t() {
-                    return aboutPage[langs];
-                }
-
-            }
-        }).mount('#app-about');
-    </script>
 </body>
 
 </html>

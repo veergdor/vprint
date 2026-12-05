@@ -3,10 +3,9 @@ const textpanel = document.getElementById("m-message");
 const titleText = "心情惬意,来杯Java吧";
 const speed = 80;
 const delspeed = 40; 
-const pause =3000;
+const pause =5000;
 
 async function textLoop() {
-
     while (true) {
         for (let i = 1; i <= titleText.length; i++){
             textpanel.innerHTML = titleText.substring(0, i);
@@ -21,7 +20,6 @@ async function textLoop() {
         }
         await sleep(300)
     }
-
 }
 
 function sleep(ms) {

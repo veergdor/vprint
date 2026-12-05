@@ -1,0 +1,20 @@
+.db-time-board{
+    width: 400px;
+}
+.db-time-board-days{
+    width: 400px;
+}
+.db-time-board-days h1{
+    font-size: 2.5rem;
+}
+.db-time-board h1{
+    font-size: 4rem;
+}
+.db-weather-icon{
+    width: 32px;
+    height: 32px;
+}
+.db-weather-status{
+    width: 128px;
+    height: 128px;
+}

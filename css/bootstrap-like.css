@@ -19,6 +19,7 @@
 .mt-2{
     margin-top: 2rem ;
 }
+
 .mt-a2{
     margin-top: 1.5rem;
 }
@@ -55,6 +56,9 @@
 .ml-2{
     margin-left: 2rem ;
 }
+.ml-a2{
+    margin-left: 1.5rem;
+}
 .ml-3{
     margin-left: 3rem ;
 }
@@ -66,6 +70,9 @@
 }
 .mr-1{
     margin-right: 1rem;
+}
+.mr-a1{
+    margin-right: 0.5rem;
 }
 .mr-2{
     margin-right: 2rem ;

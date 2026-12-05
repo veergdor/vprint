@@ -4,11 +4,18 @@
 .flex-warp{
     flex-wrap: wrap ;
 }
+
 .d-grid{
     display: grid ;
 }
 .d-none{
     display: none;
+}
+.d-inline{
+    display: inline;
+}
+.d-inline-block{
+    display: inline-block;
 }
 .mt-1{
     margin-top: 1rem ;

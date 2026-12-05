@@ -1,20 +1,44 @@
-.db-time-board{
+.db-time-board {
     width: 400px;
 }
-.db-time-board-days{
+
+.db-time-board-days {
     width: 400px;
 }
-.db-time-board-days h1{
+
+.db-time-board-days h1 {
     font-size: 2.5rem;
 }
-.db-time-board h1{
+
+.db-time-board h1 {
     font-size: 4rem;
 }
-.db-weather-icon{
+
+.db-weather-icon {
     width: 32px;
     height: 32px;
 }
-.db-weather-status{
+
+.db-weather-status {
     width: 128px;
     height: 128px;
+    transition: transform 1s;
+}
+
+progress::-webkit-progress-value {
+    background: white
+}
+
+progress {
+    height: 16px;
+    border-radius: 50px ;
+    overflow: hidden;
+}
+.temp-mt{
+    margin-top: 8rem;
+}
+@media (max-width:1180px) {
+    .temp-mt{
+        margin-top: 0rem;
+    }
 }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,40 +10,160 @@
     <link rel="stylesheet" href="./css/dashboard.css">
 
 </head>
+
 <body class="body-main">
 
-    <div class="d-flex flex-warp">
+    <div class="d-flex flex-warp temp-mt">
         <div class="mp-banner-item mt-1 mr-1">
             <div class="d-flex db-time-board-days ml-a2 mt-a1">
-                <h1 id="years" >~~~~</h1><h1 >-</h1>
-                <h1 id="months" >~~</h1><h1 >-</h1>
-                <h1 id="date" >~~</h1><h1 >-</h1>
-                <h1 id="days" >~~~</h1>
+                <h1 id="years">~~~~</h1>
+                <h1>-</h1>
+                <h1 id="months">~~</h1>
+                <h1>-</h1>
+                <h1 id="date">~~</h1>
+                <h1>-</h1>
+                <h1 id="days">~~~</h1>
             </div>
             <div class="d-flex db-time-board ml-3">
-                <h1 id="hour">00</h1><h1>:</h1><h1 id="minutes">00</h1><h1>:</h1><h1 id="seronds">00</h1>
+                <h1 id="hour">00</h1>
+                <h1>:</h1>
+                <h1 id="minutes">00</h1>
+                <h1>:</h1>
+                <h1 id="seronds">00</h1>
+            </div>
+        </div>
+        <div class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/pages/main/进度.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <div class="d-flex">
+                    <h2 class="mt-1 ml-1">今日已过:</h2>
+                    <h2 class="mt-1" id="today-progress-vlaue">55.555</h2>
+                </div>
+                <progress id="today-progress" value="50" max="100" class="ml-1  d-inline-block"></progress>
+                <div class="d-flex">
+                    <h2 class="mt-1 ml-1">今年已过:</h2>
+                    <h2 class="mt-1" id="years-progress-value">55.555</h2>
+                </div>
+                <progress id="years-progress" value="50" max="100" class="ml-1  d-inline-block" ></progress>
+            </div>
+
+
+        </div>
+        <div class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/solarterms/春分.png" alt="" class="mp-banner-item-img mt-2 ml-1" id="solarticons">
+            <div>
+                <h2 class="mt-2 ml-1" id="nowsolar">~~</h2>
+                <h2 class=" ml-1" id="nextsolar">~~</h2>
+                <h2 class=" ml-1" id="nextsolardays">~~</h2>
             </div>
         </div>
         <div class="mp-banner-item mt-1 mr-1 d-flex">
             <div class="mt-1 ml-1">
                 <div class="d-flex">
-                    <img src="./img/weather/temperature.png" alt="" class="db-weather-icon mt-a1 mr-a1"><h1>:</h1>
+                    <img src="./img/weather/temperature.png" alt="" class="db-weather-icon mt-a1 mr-a1">
+                    <h1>:</h1>
                     <h1 id="temp" class="ml-a1">~~~</h1>
                 </div>
                 <div class="d-flex">
-                    <img src="./img/weather/weather.png" alt="" class="db-weather-icon mt-a1 mr-a1"><h1>:</h1>
+                    <img src="./img/weather/weather.png" alt="" class="db-weather-icon mt-a1 mr-a1">
+                    <h1>:</h1>
                     <h1 id="desc" class="ml-a1">~~~</h1>
                 </div>
                 <div class="d-flex">
-                    <img src="./img/weather/location.png" alt="" class="db-weather-icon mt-a1 mr-a1" ><h1>:</h1>
+                    <img src="./img/weather/location.png" alt="" class="db-weather-icon mt-a1 mr-a1">
+                    <h1>:</h1>
                     <h1 id="city" class="ml-a1">~~~</h1>
                 </div>
             </div>
             <img src="./img/pages/main/wait.png" alt="" class="db-weather-status ml-1 mt-a2" id="weathericon">
         </div>
+        <div class="mp-banner-item mt-1 mr-1 d-flex">
+            <div class="mt-1 ml-1">
+                <div class="d-flex">
+                    <img src="./img/weather/体感温度.png" alt="" class="db-weather-icon mt-a1 mr-a1">
+                    <h1>:</h1>
+                    <h1 id="feeltemp" class="ml-a1">~~~</h1>
+                </div>
+                <div class="d-flex">
+                    <img src="./img/weather/风速.png" alt="" class="db-weather-icon mt-a1 mr-a1">
+                    <h1>:</h1>
+                    <h1 id="windlevel" class="ml-a1">~~~</h1>
+                </div>
+                <div class="d-flex">
+                    <img src="./img/weather/阵风.png" alt="" class="db-weather-icon mt-a1 mr-a1">
+                    <h1>:</h1>
+                    <h1 id="gust" class="ml-a1">~~~</h1>
+                </div>
+            </div>
+            <img src="./img/weather/风向-箭头.png" alt="" class="db-weather-status ml-2 mt-a2" id="wind-icon">
+        </div>
+       
+
+
+        <div class="mp-banner-item mt-1 mr-1 d-flex">
+            <div class="mt-1 ml-1">
+                <div class="d-flex">
+                    <img src="./img/weather/湿度.png" alt="" class="db-weather-icon mt-a1 mr-a1">
+                    <h1>:</h1>
+                    <h1 id="humidity" class="ml-a1">~~~</h1>
+                </div>
+                <div class="d-flex">
+                    <img src="./img/weather/降水量.png" alt="" class="db-weather-icon mt-a1 mr-a1">
+                    <h1>:</h1>
+                    <h1 id="precipitation" class="ml-a1">~~~</h1>
+                </div>
+                <div class="d-flex">
+                    <img src="./img/pages/main/wait.png" alt="" class="db-weather-icon mt-a1 mr-a1" id="day-status">
+                    <h1>:</h1>
+                    <h1 id="day-status-next-time" class="ml-a1">~~~</h1>
+                </div>
+            </div>
+            <img src="./img/pages/main/wait.png" alt="" class="db-weather-status ml-2 mt-a2" id="moonicon">
+        </div>
+        <div class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/weather/datas.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <p class="mp-banner-item-article ml-1 mt-a1">
+                    Weather data by
+                    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>,
+                    licensed under
+                    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+                    <br>
+                    <small>Modified from Open-Meteo data.</small>
+                </p>
+            </div>
+        </div>
+        <div class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/VprintIcon.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <h2 class="mt-1 ml-1">VPrint</h2>
+                <h2 class="ml-1">目前已运行</h2>
+                <h2 class="ml-1" id="nowrunningtimes-dayhours"></h2>
+                <h2 class="ml-1" id="nowrunningtimes-minsecs"></h2>
+            </div>
+        </div>
+        <div class="mp-banner-item mt-1 mr-1 d-flex">
+            <img src="./img/veergdor-256x.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <div>
+                <h2 class="mt-1 ml-1">veergdor</h2>
+                <p class="mp-banner-item-article ml-1">vprint的制作者</p>
+            </div>
+        </div>
+
+
+
+
     </div>
 
+    <script src="./lib/lunar-javascript@1.7.8.js" defer></script>
+    <script src="./js/dashboard.js" defer></script>
+    <script type="module" defer>
+        import { getPhaseInfo } from "./lib/@aigne-moonphase.mjs";
+        const info = getPhaseInfo(new Date());
+        setMoonIcon(info.phase);
+        setInterval(setMoonIcon(info.phase),3600*1000)
+    </script>
 
-    <script src="./js/dashboard.js"></script>
 </body>
+
 </html>

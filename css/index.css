@@ -28,7 +28,7 @@ body{
 @media (max-width:865px) {
     .index-page{
         margin: 0;
-        grid-template-columns: 300px 1fr;
+        grid-template-columns: 310px 1fr;
         grid-template-rows: 100%;
     } 
 }
@@ -96,6 +96,30 @@ a{
 }
 .pl-nav-a{
     font-size: 30px;
+    transition: transform 0.3s ease;
+}
+.pl-nav-a:hover{
+    transform: translateY(8px);
+
+}
+.vp-nav-img{
+    width: 56px;
+    height: 56px;
+    margin-top: -16px;
+}
+@media (max-width:865px) {
+    .vp-nav-img{
+        width: 48px;
+        height: 48px;
+        margin-top: 8px;
+    }
+}
+@media (max-width:660px) {
+    .vp-nav-img{
+        width: 64px;
+        height: 64px;
+        margin-top: -16px;
+    }
 }
 .mp-banner-item{
     min-width: 0px;  
@@ -103,7 +127,39 @@ a{
     height: 180px;
     background-color: rgba(255, 255, 255, 0.272);
     transition: transform 0.3s ease;
+    margin: auto;
 }
+@media (max-width:1180px) {
+    .mp-banner-item{
+        min-width: 0px;  
+        width: 420px; 
+        height: 180px;
+        background-color: rgba(255, 255, 255, 0.272);
+        transition: transform 0.3s ease;
+        margin: auto;
+    }
+}
+@media (max-width:870px) {
+    .mp-banner-item{
+        min-width: 0px;  
+        width: 380px; 
+        height: 180px;
+        background-color: rgba(255, 255, 255, 0.272);
+        transition: transform 0.3s ease;
+        margin: auto;
+    }
+}
+@media (max-width:790px) {
+    .mp-banner-item{
+        min-width: 0px;  
+        width: 600px; 
+        height: 180px;
+        background-color: rgba(255, 255, 255, 0.272);
+        transition: transform 0.3s ease;
+        margin: 0;
+    }
+}
+
 .mp-banner-item-block{
     height: 100%;
     width: 24px;
@@ -196,13 +252,17 @@ a{
 .vp-logo-nav{
     background-image: url(../img/VprintLogo.png);
     width: 130px;
-    height: auto;
+    height: 65px;
     display: block;
     background-size:cover;
     background-position: center;
+    transition: transform 0.3s ease;
 }
+.vp-logo-nav:hover{
+    transform: translateY(10px);
+}
+
 .vp-logo-nav-mobiel{
-    background-image: url(../img/VprintIcon.png);
     width: 64px;
     height: 64px;
     display: block;

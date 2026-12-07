@@ -1,6 +1,6 @@
 
 
-
+let needReLoadWeather = 3;
 const defaultLocal = { lat: 39.9042, lon: 116.4074, name: "北京" };
 const WMO = {
     0: '晴', 1: '大部晴朗', 2: '局部多云', 3: '阴',
@@ -106,10 +106,17 @@ async function loadWeather(lat, lon, name) {
 
         localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), d: data }));
         render(data);
+        loadWeather = 3;
     } catch (e) {
-        console.log(e);
         if (cached) render(cached.d);
-        else elDesc.textContent = '稍后更新';
+        else elDesc.textContent = '请稍后...';
+        sleep(3000);
+        if (needReLoadWeather > 0) {
+            needReLoadWeather--;
+            loadWeather(lat, lon, name);
+        } else {
+            elDesc.textContent = '获取失败..';
+        }
     }
 
     function render(d) {
@@ -190,8 +197,6 @@ function getLocation() {
 
 async function refresh() {
     const { lat, lon, name } = await getLocation();
-    console.log(lat);
-    console.log(lon);
     loadWeather(lat, lon, name);
 }
 
@@ -294,6 +299,11 @@ function setSolarTerms() {
 function setMoonIcon(phase) {
     const moonicon = document.getElementById("moonicon");
     moonicon.src = moonsataus[phase];
+}
+function sleep(ms) {
+    return new Promise(resolve => {
+        setTimeout(resolve, ms);
+    })
 }
 
 update();

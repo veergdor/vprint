@@ -76,7 +76,6 @@ async function loadWeather(lat, lon, name) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
 
         const json = await res.json();
-        console.log(json);
         const c = json.current;
         const d = json.daily;
         const data = {
@@ -106,11 +105,11 @@ async function loadWeather(lat, lon, name) {
 
         localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), d: data }));
         render(data);
-        loadWeather = 3;
+        needReLoadWeather = 3;
     } catch (e) {
         if (cached) render(cached.d);
         else elDesc.textContent = '请稍后...';
-        sleep(3000);
+        sleep(3000+3000*(3-needReLoadWeather));
         if (needReLoadWeather > 0) {
             needReLoadWeather--;
             loadWeather(lat, lon, name);
@@ -232,7 +231,7 @@ function update() {
     var yearDaysSum = 0;
     var nowDaysSecSum = nowDaysSum * 86400 + todaySum;
     var yearDaysSecSum = 0;
-    for (i = 0; i <= 11; i++) {
+    for (var i = 0; i <= 11; i++) {
         yearDaysSum += monthDays[i];
     }
     yearDaysSecSum = yearDaysSum * 86400;

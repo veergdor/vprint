@@ -36,8 +36,8 @@ function editPage(page) {
     if (page === "talks") {
         pr.src = "./community.html";
     }
-    if (page === "thecenology") {
-        pr.src = "./thecenology.html";
+    if (page === "thechnology") {
+        pr.src = "./thechnology.html";
     }
     if (page === "about") {
         pr.src = "./about.html";

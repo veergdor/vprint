@@ -337,3 +337,10 @@ a{
 .flex-column{
     flex-direction: column !important;
 }
+.article-body {
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto;
+            margin: 0;
+            padding: 0;
+}

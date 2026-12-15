@@ -3,8 +3,8 @@ let vdoroTimeMNow = 25;
 let vdoroTimeSNow = 0;
 let vdoroTimeMNowStr = 25;
 let vdoroTimeSNowStr = 0;
-let vdoroTimeAllS = 0;
-let vdoroTimeNowStr="25:00"
+let vdoroTimeAllS = -1;
+let vdoroTimeNowStr="25:00";
 let isTicking = false;
 let setintervalId=null;
 const nowTime = document.getElementById("now-time");
@@ -14,8 +14,10 @@ const timeProg = document.getElementById("time-prog");
 function setTime(isAdd, time) {
     if (isAdd) {
         addTime(time);
+		stop();
     } else {
         lessTime(time);
+		stop();
     }
 }
 
@@ -48,15 +50,18 @@ function lessTime(time) {
 function startOrPause() {
     if (isTicking) {
         isTicking = false;
-        pauseicon.src = "./img/pomodoro/play.png"
-        
+        pauseicon.src = "./img/pomodoro/play.png";
+			  clearInterval(setintervalId);
+			setintervalId=null;
     } else {
         isTicking = true;
+			if(vdoroTimeAllS<=0){
+				vdoroTimeAllS = 60 * vdoroTimeM;
+			}
         pauseicon.src = "./img/pomodoro/pause.png"
-        vdoroTimeAllS = 60 * vdoroTimeM;
         setintervalId = setInterval(ticking, 1000);
-    }
 }
+    }
 
 function ticking() {
     vdoroTimeAllS--;
@@ -77,24 +82,45 @@ function ticking() {
     timeProg.value = vdoroTimeAllS / (60 * vdoroTimeM);
     if (vdoroTimeAllS <= 0) {
         clearInterval(setintervalId);
+			setintervalId=null;
     }
 }
 
 function restart() {
-    vdoroTimeM = 25; 
-    vdoroTimeMNow = 25;
-    vdoroTimeNowStr = "25:00"
-    addTime(0);
+	isTicking=false;
+	if(setintervalId!==null){
+		clearInterval(setintervalId);
+		setintervalId=null;
+	}
+	vdoroTimeM=25;
+	vdoroTimeNowStr=25+":"+"00";
+	initvdoro();
 }
 function stop() {
-    
+	if(setintervalId!==null){
+	clearInterval(setintervalId);
+	setintervalId=null;
+	}
+	if(vdoroTimeM<10){
+		vdoroTimeMNowStr="0"+vdoroTimeM;
+	}else{
+		vdoroTimeMNowStr=vdoroTimeM+"";
+	}
+	vdoroTimeNowStr=vdoroTimeMNowStr+":"+"00"
+	initvdoro();
 }
 
 
 
 
 function initvdoro() {
+	pauseicon.src = "./img/pomodoro/play.png";
     nowTime.innerHTML = vdoroTimeNowStr;
     maxMin.innerHTML = vdoroTimeM;
+	isTicking=false;
+	timeProg.value=1;
+	vdoroTimeAllS=-1;
+	
+	
 }
 initvdoro();

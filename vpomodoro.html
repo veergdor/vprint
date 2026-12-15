@@ -8,21 +8,13 @@
     <link rel="stylesheet" href="./css/bootstrap-like.css">
     <link rel="stylesheet" href="./css/vpomodor.css">
 </head>
-<!-- 1.默认25分钟专注时间 ，5分钟休息时间
-2.提供加减休息时间和专注时间的功能
-******3.提供重新专注按钮， 可使倒计时重来的功能
-*****4.开始 暂停 停止 
-5.阶段自动转换并有提示音
-6.倒计时相关的UI
-7.番茄计数
-8.长休息 -->
 <body class="body-main">
     <div class="d-flex flex-warp">
         
         <div class="mp-banner-item mt-1 mr-1 d-flex">
             <div class="ml-3">
-				<h1 class="ml-a5">专注时间</h1>
-                <h1 class="vdoro-digital-time ml-a2" id="now-time">00:00</h1>
+				<h1 class="ml-a5 mt-a1" id="doro-status">专注时间</h1>
+                <h1 class="vdoro-digital-time ml-a2 mt-a01" id="now-time">00:00</h1>
                 <progress class="vdoro-digital-time-progress" value="0.5" max="1" id="time-prog"></progress>
             </div>
         </div>
@@ -44,7 +36,9 @@
         
         <div class="mp-banner-item mt-1 mr-1 ">
             <div class="d-flex ml-3">
-                <h1>当前专注时间</h1><h1 id="max-min">00</h1><h1>Min</h1>
+                <h1>当前专注时间</h1>
+				<h1 id="max-min">00</h1>
+				<h1>Min</h1>
             </div>
             <div class="d-flex ml-2">
                 <button class="d-flex" onclick="setTime(true, 1)">
@@ -68,33 +62,35 @@
 
         <div class="mp-banner-item mt-1 mr-1 ">
             <div class="d-flex ml-3">
-                <h1>当前休息时间</h1><h1 id="max-min-rev">00</h1><h1>Min</h1>
+                <h1>当前休息时间</h1><h1 id="max-min-rest">00</h1><h1>Min</h1>
             </div>
             <div class="d-flex ml-2">
-                <button class="d-flex" onclick="setTimeRev(true, 1)">
+                <button class="d-flex" onclick="setTimeRest(true, 1)">
                 <img src="./img/pomodoro/addtime.png" alt="" class="vdoro-button-settimeicon ">
                 <h1 class="vdoro-button-settimetext">1Min</h1>
             </button>
-            <button class="d-flex" onclick="setTimeRev(false, 1)">
+            <button class="d-flex" onclick="setTimeRest(false, 1)">
                 <img src="./img/pomodoro/lesstime.png" alt="" class="vdoro-button-settimeicon ">
                 <h1 class="vdoro-button-settimetext">1Min</h1>
             </button></div>
             <div class="d-flex ml-2">
-                <button class="d-flex" onclick="setTimeRev(true, 5)">
+                <button class="d-flex" onclick="setTimeRest(true, 5)">
                 <img src="./img/pomodoro/addtime.png" alt="" class="vdoro-button-settimeicon ">
                 <h1 class="vdoro-button-settimetext">5Min</h1>
             </button>
-            <button class="d-flex" onclick="setTimeRev(false, 5)">
+            <button class="d-flex" onclick="setTimeRest(false, 5)">
                 <img src="./img/pomodoro/lesstime.png" alt="" class="vdoro-button-settimeicon ">
                 <h1 class="vdoro-button-settimetext">5Min</h1>
             </button></div>
         </div>
 
         <div class="mp-banner-item mt-1 mr-1 d-flex">
-            <img src="./img/pages/main/wait.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <img src="./img/pages/main/vpomodoro.png" alt="" class="mp-banner-item-img mt-2 ml-1">
             <div>
-                <h2 class="mt-1 ml-1">title4</h2>
-                <p class="mp-banner-item-article ml-1">article</p>
+                <h2 class="mt-2 ml-1">当前番茄:</h2>
+                <h2 class="ml-1" id="doro-count">0</h2>
+				<h2 class="ml-1">距离大休息:</h2>
+				<h2 class="ml-1" id="big-rest-distance">4</h2>				
             </div>
         </div>
 

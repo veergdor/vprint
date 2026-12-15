@@ -1,4 +1,4 @@
-let vdoroTimeM = 25; 
+let vdoroTimeM = 0.05; 
 let vdoroTimeMNow = 25;
 let vdoroTimeSNow = 0;
 let vdoroTimeMNowStr = 25;
@@ -7,10 +7,18 @@ let vdoroTimeAllS = -1;
 let vdoroTimeNowStr="25:00";
 let isTicking = false;
 let setintervalId=null;
+let dorostatus=true;
+let vdoroTimeMRest=0.05;
+let doroCount=0;
+let bigRestDistantCount=0;
 const nowTime = document.getElementById("now-time");
 const maxMin = document.getElementById("max-min");
+const maxMinRest=document.getElementById("max-min-rest");
 const pauseicon = document.getElementById("pausebutton");
 const timeProg = document.getElementById("time-prog");
+const doroStatus=document.getElementById("doro-status");
+const doroCounter=document.getElementById("doro-count");
+const bigRestDistant=document.getElementById("big-rest-distance");
 function setTime(isAdd, time) {
     if (isAdd) {
         addTime(time);
@@ -21,6 +29,15 @@ function setTime(isAdd, time) {
     }
 }
 
+function setTimeRest(isAdd,time){
+	if(isAdd){
+		addTimeRest(time);
+		stop();
+	}else{
+		lessTimeRest(time);
+		stop();
+	}
+}
 function addTime(time) {
     if (isTicking) {
     }
@@ -32,6 +49,7 @@ function addTime(time) {
         maxMin.innerHTML = vdoroTimeM;
     }
 }
+
 
 function lessTime(time) {
     if (isTicking) {
@@ -46,6 +64,29 @@ function lessTime(time) {
     }
 
 }
+
+function addTimeRest(time) {
+    if (vdoroTimeMRest + time <= 60) {
+        vdoroTimeMRest += time;
+        maxMinRest.innerHTML = vdoroTimeMRest;
+    } else {
+        vdoroTimeMRest = 60;
+        maxMinRest.innerHTML = vdoroTimeMRest;
+    }
+}
+
+function lessTimeRest(time) {
+    if (vdoroTimeMRest - time > 0) {
+        vdoroTimeMRest -= time;
+        maxMin.innerHTML = vdoroTimeMRest;
+    } else {
+        vdoroTimeMRest = 1;
+        maxMin.innerHTML = vdoroTimeMRest;
+    }
+
+}
+
+
 
 function startOrPause() {
     if (isTicking) {
@@ -82,7 +123,28 @@ function ticking() {
     timeProg.value = vdoroTimeAllS / (60 * vdoroTimeM);
     if (vdoroTimeAllS <= 0) {
         clearInterval(setintervalId);
-			setintervalId=null;
+		setintervalId=null;
+		if(dorostatus){
+			dorostatus=false;
+			vdoroTimeAllS=60*vdoroTimeMRest;
+			doroStatus.innerHTML="休息时间";
+			doroCount++;
+			if(doroCount%4===0){
+				vdoroTimeAllS=180*vdoroTimeMRest;
+			}
+			doroCounter.innerHTML=doroCount;
+			bigRestDistantCount=4-doroCount%4;
+			if(bigRestDistantCount===4){
+			bigRestDistant.innerHTML="Now";
+			}else{
+			bigRestDistant.innerHTML=bigRestDistantCount;
+			}
+		}else{
+			dorostatus=true;
+			vdoroTimeAllS=60*vdoroTimeM;
+			doroStatus.innerHTML="专注时间";
+		}
+		setintervalId=setInterval(ticking,1000);
     }
 }
 
@@ -93,6 +155,7 @@ function restart() {
 		setintervalId=null;
 	}
 	vdoroTimeM=25;
+	vdoroTimeMRest=5;
 	vdoroTimeNowStr=25+":"+"00";
 	initvdoro();
 }
@@ -117,9 +180,12 @@ function initvdoro() {
 	pauseicon.src = "./img/pomodoro/play.png";
     nowTime.innerHTML = vdoroTimeNowStr;
     maxMin.innerHTML = vdoroTimeM;
+	maxMinRest.innerHTML=vdoroTimeMRest;
+	doroStatus.innerHTML="专注时间"; 
 	isTicking=false;
 	timeProg.value=1;
 	vdoroTimeAllS=-1;
+	dorostatus=true;
 	
 	
 }

@@ -4,7 +4,9 @@
 .flex-warp{
     flex-wrap: wrap ;
 }
-
+.d-block{
+    display: block;
+}
 .d-grid{
     display: grid ;
 }
@@ -16,6 +18,9 @@
 }
 .d-inline-block{
     display: inline-block;
+}
+.m-auto{
+    margin: auto;
 }
 .mt-1{
     margin-top: 1rem ;
@@ -29,6 +34,9 @@
 
 .mt-a2{
     margin-top: 1.5rem;
+}
+.mt-a3{
+    margin-top: 2.5rem;
 }
 .mt-3{
     margin-top: 3rem ;

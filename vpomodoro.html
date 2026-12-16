@@ -8,8 +8,8 @@
     <link rel="stylesheet" href="./css/bootstrap-like.css">
     <link rel="stylesheet" href="./css/vpomodor.css">
 </head>
-<body class="body-main">
-    <div class="d-flex flex-warp">
+<body class="body-main ">
+    <div class="d-flex flex-warp temp-mt">
         
         <div class="mp-banner-item mt-1 mr-1 d-flex">
             <div class="ml-3">
@@ -29,6 +29,9 @@
                 </button>
                 <button class="ml-a1" onclick="restart()">
                     <img src="./img/pomodoro/undo.png" alt="" class="vdoro-button-timecontrol ">
+                </button>
+				 <button class="ml-a1" onclick="mute()">
+                    <img src="./img/pages/main/wait.png" alt="" class="vdoro-button-timecontrol " id="tip-mute-button">
                 </button>
             </div>
            
@@ -96,10 +99,10 @@
 
 
         <div class="mp-banner-item mt-1 mr-1 d-flex">
-            <img src="./img/pages/main/wait.png " alt="" class="mp-banner-item-img mt-2 ml-1">
+            <img src="./img/pages/main/vpomodoro.png" alt="" class="mp-banner-item-img mt-2 ml-1">
             <div>
-                <h2 class="mt-1 ml-1">title6</h2>
-                <p class="mp-banner-item-article ml-1">article</p>
+                <h2 class="mt-2 ml-1">当前已专注:</h2>
+                <h2 class="ml-1" id="all-time-count">0</h2>			
             </div>
         </div>
 

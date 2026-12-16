@@ -15,8 +15,14 @@ progress::-webkit-progress-value {
     height: 48px;
 }
 .vdoro-button-timecontrol{
+    width: 64px;
+    height: 64px;
+}
+@media (max-width:790px) {
+	.vdoro-button-timecontrol{
     width: 96px;
     height: 96px;
+}
 }
 .vdoro-button-settimetext{
     font-size: 48px;
@@ -27,4 +33,12 @@ button{
     border-color: white;
     border-radius: 10px;
     cursor: pointer;
+}
+.temp-mt{
+    margin-top: 8rem;
+}
+@media (max-width:1180px) {
+    .temp-mt{
+        margin-top: 0rem;
+    }
 }

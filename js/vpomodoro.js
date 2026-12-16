@@ -1,4 +1,4 @@
-let vdoroTimeM = 0.05; 
+let vdoroTimeM = 25; 
 let vdoroTimeMNow = 25;
 let vdoroTimeSNow = 0;
 let vdoroTimeMNowStr = 25;
@@ -8,9 +8,14 @@ let vdoroTimeNowStr="25:00";
 let isTicking = false;
 let setintervalId=null;
 let dorostatus=true;
-let vdoroTimeMRest=0.05;
+let vdoroTimeMRest=5;
 let doroCount=0;
 let bigRestDistantCount=0;
+let allTimeCount=0;
+let allTimeCountStr;
+let tipAudio=true;
+const workAudio=new Audio("./audio/");
+const restAudio=new Audio("./audio/");
 const nowTime = document.getElementById("now-time");
 const maxMin = document.getElementById("max-min");
 const maxMinRest=document.getElementById("max-min-rest");
@@ -19,6 +24,8 @@ const timeProg = document.getElementById("time-prog");
 const doroStatus=document.getElementById("doro-status");
 const doroCounter=document.getElementById("doro-count");
 const bigRestDistant=document.getElementById("big-rest-distance");
+const allTimeCounter=document.getElementById("all-time-count");
+const tipMuteButton=document.getElementById("tip-mute-button");
 function setTime(isAdd, time) {
     if (isAdd) {
         addTime(time);
@@ -103,7 +110,15 @@ function startOrPause() {
         setintervalId = setInterval(ticking, 1000);
 }
     }
-
+function mute(){
+	if(tipAudio){
+		tipAudio=false
+		tipMuteButton.src="";
+	}else{
+		tipAudio=true;
+		tipMuteButton.src="";
+	}
+}
 function ticking() {
     vdoroTimeAllS--;
     vdoroTimeMNow = Math.floor(vdoroTimeAllS / 60);
@@ -118,10 +133,14 @@ function ticking() {
     } else {
         vdoroTimeSNowStr = vdoroTimeSNow + "";
     }
+	if(dorostatus){
+		addSum();
+	}
     vdoroTimeNowStr = "" + vdoroTimeMNowStr + ":" + vdoroTimeSNowStr;
     nowTime.innerHTML = vdoroTimeNowStr;
     timeProg.value = vdoroTimeAllS / (60 * vdoroTimeM);
     if (vdoroTimeAllS <= 0) {
+		playTip();
         clearInterval(setintervalId);
 		setintervalId=null;
 		if(dorostatus){
@@ -148,6 +167,15 @@ function ticking() {
     }
 }
 
+function playTip(){
+	if(tipAudio){
+	if(dorostatus){
+		restAudio.play();
+	}else{
+		workAudio.play();
+	}	
+	}
+}
 function restart() {
 	isTicking=false;
 	if(setintervalId!==null){
@@ -174,7 +202,14 @@ function stop() {
 }
 
 
-
+function addSum(){
+	allTimeCount++;
+	allTimeCountStr=Math.floor(allTimeCount/3600)+":"+Math.floor((allTimeCount%3600)/60)+":"+allTimeCount%60;
+	
+	
+	allTimeCounter.innerHTML=allTimeCountStr;
+	
+}
 
 function initvdoro() {
 	pauseicon.src = "./img/pomodoro/play.png";

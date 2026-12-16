@@ -220,4 +220,12 @@ progress::-webkit-progress-value { background: white; }
 | 农历 / 节气 | `lib/lunar-javascript@1.7.8.js` | vendored 本地副本，无 CDN |
 | 月相 | `lib/@aigne-moonphase.mjs` | vendored 本地副本，来自 `@aigne/moonphase@1.11.0-beta.12`（纯数学实现，源自 lunarphase-calculator） |
 
-`dashboard.html` 底部有署名卡片，`about.html` 里写明了数据加工方式。
+`dashboard.html` 底部有署名卡片，`about.html` 里写明了数据加工方式。8
+
+
+
+
+
+
+
+   

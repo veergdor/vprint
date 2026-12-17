@@ -37,8 +37,14 @@ progress {
 .temp-mt{
     margin-top: 8rem;
 }
+body{
+    overflow-y: hidden;
+}
 @media (max-width:1180px) {
     .temp-mt{
         margin-top: 0rem;
+    }
+    body{
+        overflow-y: auto;
     }
 }

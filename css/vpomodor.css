@@ -35,10 +35,20 @@ button{
     cursor: pointer;
 }
 .temp-mt{
-    margin-top: 8rem;
+    margin-top: 14rem;
+}
+body{
+    overflow-y: hidden;
 }
 @media (max-width:1180px) {
     .temp-mt{
         margin-top: 0rem;
     }
+    body{
+        overflow-y: auto;
+    }
+}
+#now-time{
+    margin-bottom: -0.5rem;
+    margin-top: -1.5rem;
 }

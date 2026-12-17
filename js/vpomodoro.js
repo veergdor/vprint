@@ -14,8 +14,8 @@ let bigRestDistantCount=0;
 let allTimeCount=0;
 let allTimeCountStr;
 let tipAudio=true;
-const workAudio=new Audio("./audio/");
-const restAudio=new Audio("./audio/");
+const workAudio=new Audio("./audio/willFocus.mp3");
+const restAudio=new Audio("./audio/willRest.mp3");
 const nowTime = document.getElementById("now-time");
 const maxMin = document.getElementById("max-min");
 const maxMinRest=document.getElementById("max-min-rest");
@@ -113,10 +113,10 @@ function startOrPause() {
 function mute(){
 	if(tipAudio){
 		tipAudio=false
-		tipMuteButton.src="";
+		tipMuteButton.src="./img/pomodoro/mute.png";
 	}else{
 		tipAudio=true;
-		tipMuteButton.src="";
+		tipMuteButton.src="./img/pomodoro/unmute.png";
 	}
 }
 function ticking() {
@@ -205,10 +205,7 @@ function stop() {
 function addSum(){
 	allTimeCount++;
 	allTimeCountStr=Math.floor(allTimeCount/3600)+":"+Math.floor((allTimeCount%3600)/60)+":"+allTimeCount%60;
-	
-	
 	allTimeCounter.innerHTML=allTimeCountStr;
-	
 }
 
 function initvdoro() {

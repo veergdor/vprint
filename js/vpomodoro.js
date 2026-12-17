@@ -11,6 +11,7 @@ let serAutosaveIntervalld = null;
 let dorostatus = true;
 let vdoroTimeMRest = 5;
 let doroCount = 0;
+let allDoroCount = 0;
 let bigRestDistantCount = 0;
 let allTimeCount = 0;
 let allTimeCountStr;
@@ -27,6 +28,7 @@ const doroCounter = document.getElementById("doro-count");
 const bigRestDistant = document.getElementById("big-rest-distance");
 const allTimeCounter = document.getElementById("all-time-count");
 const tipMuteButton = document.getElementById("tip-mute-button");
+const allDoroCounter = document.getElementById("all-doro-count");
 function setTime(isAdd, time) {
 	if (isAdd) {
 		addTime(time);
@@ -92,7 +94,6 @@ function lessTimeRest(time) {
 }
 
 
-
 function startOrPause() {
 	if (isTicking) {
 		isTicking = false;
@@ -140,7 +141,6 @@ function ticking() {
 	nowTime.innerHTML = vdoroTimeNowStr;
 	timeProg.value = vdoroTimeAllS / (60 * vdoroTimeM);
 	if (vdoroTimeAllS <= 0) {
-
 		playTip();
 		clearInterval(setintervalId);
 		setintervalId = null;
@@ -149,6 +149,7 @@ function ticking() {
 			vdoroTimeAllS = 60 * vdoroTimeMRest;
 			doroStatus.innerHTML = "休息时间";
 			doroCount++;
+			allDoroCount++;
 			if (doroCount % 4 === 0) {
 				vdoroTimeAllS = 180 * vdoroTimeMRest;
 			}
@@ -207,10 +208,12 @@ function addSum() {
 	allTimeCount++;
 	allTimeCountStr = Math.floor(allTimeCount / 3600) + ":" + Math.floor((allTimeCount % 3600) / 60) + ":" + allTimeCount % 60;
 	allTimeCounter.innerHTML = allTimeCountStr;
+	allDoroCounter.innerHTML = allDoroCount;
 }
 
 function autoSave() {
 	localStorage.setItem("allTimeCount", allTimeCount);
+	localStorage.setItem("allDoroCount", allDoroCount);
 }
 
 function initvdoro() {
@@ -223,8 +226,10 @@ function initvdoro() {
 	timeProg.value = 1;
 	vdoroTimeAllS = -1;
 	dorostatus = true;
-	allTimeCount = localStorage.getItem("allTimeCount");
+	allTimeCount = localStorage.getItem("allTimeCount") == null?0:localStorage.getItem("allTimeCount");
+	allDoroCount = localStorage.getItem("allDoroCount")==null?0:localStorage.getItem("allDoroCount");
 	allTimeCount--;
 	addSum();
+	allDoroCounter.innerHTML = allDoroCount;
 }
 initvdoro();

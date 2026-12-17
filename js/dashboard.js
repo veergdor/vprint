@@ -22,7 +22,7 @@ const moonsataus = {
     "WANING_CRESCENT": "./img/moons/waning-crescent.png"
 }
 const WMOICONS = {
-    0: "./img/weather/晴.png", 2: "./img/weather/晴.png", 3: "./img/weather/多云.png",
+    0: "./img/weather/晴.png",1: "./img/weather/晴.png", 2: "./img/weather/晴.png", 3: "./img/weather/多云.png",
     45: "./img/weather/雾.png", 48: "./img/weather/雾凇.png", 51: "./img/weather/毛毛雨.png",
     53: "./img/weather/毛毛雨.png", 55: "./img/weather/毛毛雨.png", 61: "./img/weather/小雨.png",
     63: "./img/weather/中雨.png", 65: "./img/weather/暴雨.png", 71: "./img/weather/小雪.png",
